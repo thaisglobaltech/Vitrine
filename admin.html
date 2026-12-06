@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VITRINE | Área Restrita</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f3fa;
+    color:#17132c;
+}
+header{
+    background:#17132c;
+    color:white;
+    padding:22px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo{font-size:25px;font-weight:800}
+.logo span{color:#a77af5}
+header a{color:white;text-decoration:none}
+.container{
+    width:min(950px,92%);
+    margin:35px auto;
+}
+.card{
+    background:white;
+    padding:28px;
+    border-radius:18px;
+    box-shadow:0 8px 30px #24134b12;
+    margin-bottom:22px;
+}
+h1,h2{margin-top:0}
+.subtitle{color:#777;margin-top:-8px}
+input,select,textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #ddd8e8;
+    border-radius:9px;
+    margin:7px 0 16px;
+    font:inherit;
+}
+textarea{min-height:95px;resize:vertical}
+label{font-weight:600;font-size:14px}
+button{
+    border:0;
+    border-radius:9px;
+    padding:13px 18px;
+    background:#7029db;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+button:hover{opacity:.9}
+button.secondary{background:#eee9f7;color:#4d2787}
+button.danger{background:#ffe8e8;color:#b42318}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.hidden{display:none!important}
+.company{
+    border:1px solid #eee;
+    border-radius:12px;
+    padding:16px;
+    margin-top:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+.company small{display:block;color:#777;margin-top:5px}
+.status{color:#16834a;font-size:12px;font-weight:bold}
+.notice{
+    background:#fff7df;
+    border:1px solid #f0dda4;
+    padding:13px;
+    border-radius:10px;
+    color:#725514;
+    font-size:13px;
+    line-height:1.5;
+}
+@media(max-width:600px){
+    header{padding:18px 5%}
+    .card{padding:20px}
+    .company{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VITRINE<span>.</span></div>
+    <a href="index.html">Ver catálogo ↗</a>
+</header>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <section class="card" id="loginArea">
+        <h1>Área restrita</h1>
+        <p class="subtitle">Acesso administrativo da VITRINE.</p>
+
+        <form id="loginForm">
+            <label for="accessCode">Código de acesso</label>
+            <input
+                type="password"
+                id="accessCode"
+                placeholder="Digite seu código"
+                required
+            >
+            <button type="submit">Acessar painel</button>
+            <p id="loginError" style="color:#c62828"></p>
+        </form>
+    </section>
+
+    <!-- PAINEL -->
+    <section id="adminPanel" class="hidden">
+
+        <div class="card">
+            <h1>Painel administrativo</h1>
+            <p class="subtitle">Cadastre empresas após confirmar o pagamento.</p>
+
+            <div class="notice">
+                Cadastre somente empresas cujo pagamento já foi confirmado.
+                Depois, baixe o arquivo atualizado e publique-o junto ao site.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Adicionar empresa</h2>
+
+            <form id="companyForm">
+
+                <label>Nome da empresa *</label>
+                <input id="nome" required placeholder="Ex.: Studio Bella">
+
+                <label>Categoria *</label>
+                <select id="categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                    <option>Moda</option>
+                    <option>Beleza</option>
+                    <option>Tecnologia</option>
+                    <option>Saúde</option>
+                    <option>Gastronomia</option>
+                    <option>Serviços</option>
+                </select>
+
+                <label>Cidade</label>
+                <input id="cidade" placeholder="Ex.: Rio de Janeiro - RJ">
+
+                <label>Descrição *</label>
+                <textarea id="descricao" required
+                    placeholder="Apresente a empresa em poucas palavras"></textarea>
+<label>Imagem da empresa *</label>
+<input
+    type="file"
+    id="imagem"
+    accept="image/png,image/jpeg,image/webp"
+    required
+>
+
+<div id="previewContainer" style="display:none;margin-bottom:18px">
+    <img
+        id="previewImagem"
+        alt="Pré-visualização da imagem"
+        style="width:180px;height:130px;object-fit:cover;border-radius:12px;border:1px solid #ddd"
+    >
+</div>
+
+<script>
+    const inputImagem = document.getElementById("imagem");
+
+inputImagem.addEventListener("change", function(){
+
+    const arquivo = this.files[0];
+
+    if(!arquivo) return;
+
+    if(!["image/jpeg","image/png","image/webp"].includes(arquivo.type)){
+        alert("Selecione uma imagem JPG, PNG ou WEBP.");
+        this.value = "";
+        return;
+    }
+
+    if(arquivo.size > 2 * 1024 * 1024){
+        alert("A imagem deve ter no máximo 2 MB.");
+        this.value = "";
+        return;
+    }
+
+    const leitor = new FileReader();
+
+    leitor.onload = function(e){
+        document.getElementById("previewImagem").src = e.target.result;
+        document.getElementById("previewContainer").style.display = "block";
+    };
+
+    leitor.readAsDataURL(arquivo);
+});
+</script>
+
+<script>
+    document.getElementById("companyForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const arquivoImagem = document.getElementById("imagem").files[0];
+
+    if(!arquivoImagem){
+        alert("Selecione uma imagem para a empresa.");
+        return;
+    }
+
+    const leitor = new FileReader();
+
+    leitor.onload = function(event){
+
+        const empresa = {
+            id: Date.now(),
+            nome: document.getElementById("nome").value.trim(),
+            categoria: document.getElementById("categoria").value,
+            cidade: document.getElementById("cidade").value.trim(),
+            descricao: document.getElementById("descricao").value.trim(),
+            imagem: event.target.result,
+            whatsapp: document.getElementById("whatsapp").value.trim(),
+            instagram: document.getElementById("instagram").value.trim(),
+            site: document.getElementById("site").value.trim(),
+            aprovada: true
+        };
+
+        empresas.push(empresa);
+
+        salvarEmpresas();
+        renderizarEmpresas();
+
+        document.getElementById("previewContainer").style.display = "none";
+
+        thisForm.reset();
+
+        alert("Empresa cadastrada com imagem!");
+    };
+
+    const thisForm = this;
+
+    leitor.readAsDataURL(arquivoImagem);
+});
+</script>
+
+                <label>WhatsApp com DDD</label>
+                <input id="whatsapp" placeholder="5521999999999">
+
+                <label>Instagram</label>
+                <input id="instagram" placeholder="https://instagram.com/empresa">
+
+                <label>Site</label>
+                <input id="site" placeholder="https://www.empresa.com.br">
+
+                <div class="actions">
+                    <button type="submit">Adicionar ao catálogo</button>
+                    <button type="reset" class="secondary">Limpar formulário</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Empresas cadastradas</h2>
+            <p class="subtitle">Lista local de empresas preparadas para publicação.</p>
+
+            <div id="companyList"></div>
+
+            <div class="actions" style="margin-top:22px">
+                <button id="exportButton">Baixar empresas.js atualizado</button>
+                <button id="logoutButton" class="secondary">Sair</button>
+            </div>
+        </div>
+
+    </section>
+</div>
+
+<script>
+    /* CONVERTER IMAGEM PARA JPEG */
+async function converterImagemParaJPEG(arquivo) {
+
+    const imagemOriginal = await createImageBitmap(arquivo);
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = imagemOriginal.width;
+    canvas.height = imagemOriginal.height;
+
+    const contexto = canvas.getContext("2d");
+
+    // Fundo branco para preservar imagens com transparência
+    contexto.fillStyle = "#ffffff";
+    contexto.fillRect(0, 0, canvas.width, canvas.height);
+
+    contexto.drawImage(
+        imagemOriginal,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    imagemOriginal.close();
+
+    // Retorna imagem limpa, sem os metadados originais
+    return canvas.toDataURL("image/jpeg", 0.82);
+}
+
+/* CADASTRAR EMPRESA */
+document.getElementById("adminCompanyForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const arquivo = document.getElementById("admImagem").files[0];
+
+        const mensagem = document.getElementById("adminSaveMessage");
+
+        const botao = document.getElementById("admSaveButton");
+
+        if (!arquivo) {
+            mensagem.textContent = "Selecione uma imagem.";
+            return;
+        }
+
+        if (arquivo.size > 5 * 1024 * 1024) {
+            mensagem.textContent = "A imagem original deve ter até 5 MB.";
+            return;
+        }
+
+        try {
+
+            botao.disabled = true;
+            botao.textContent = "Processando imagem...";
+
+            // Converte a imagem para JPEG Base64
+            const imagemConvertida =
+                await converterImagemParaJPEG(arquivo);
+
+            const novaEmpresa = {
+
+                id: Date.now(),
+
+                nome: document.getElementById("admNome").value.trim(),
+
+                categoria: document.getElementById("admCategoria").value,
+
+                cidade: document.getElementById("admCidade").value.trim(),
+
+                descricao: document.getElementById("admDescricao").value.trim(),
+
+                imagem: imagemConvertida,
+
+                whatsapp: document.getElementById("admWhatsapp").value.trim(),
+
+                instagram: document.getElementById("admInstagram").value.trim(),
+
+                site: document.getElementById("admSite").value.trim(),
+
+                aprovada: true
+            };
+
+            empresas.push(novaEmpresa);
+
+            const salvo = salvarEmpresasLocais();
+
+            atualizarIndicadores();
+
+            categoriaAtual = "Todas";
+
+            document.querySelectorAll(".category-btn").forEach(botaoCategoria => {
+                botaoCategoria.classList.toggle(
+                    "active",
+                    botaoCategoria.dataset.category === "Todas"
+                );
+            });
+
+            document.getElementById("searchInput").value = "";
+
+            applyFilters();
+
+            renderizarListaAdmin();
+
+            event.target.reset();
+
+            document.getElementById("admPreviewWrap").hidden = true;
+
+            mensagem.textContent = salvo
+                ? "Empresa cadastrada com imagem convertida. Exporte o empresas.js para publicar."
+                : "Atenção: não foi possível salvar no navegador. Exporte o arquivo imediatamente.";
+
+        } catch (erro) {
+
+            console.error("Erro ao processar imagem:", erro);
+
+            mensagem.textContent =
+                "Não foi possível processar a imagem. Tente enviar outra imagem JPG ou PNG.";
+
+        } finally {
+
+            botao.disabled = false;
+            botao.textContent = "Adicionar ao catálogo";
+
+        }
+    }
+);
+</script>
+<script>
+/*
+  ALTERE ESTE CÓDIGO DE ACESSO.
+  Esta proteção é apenas visual: em um site somente HTML,
+  o código pode ser encontrado por alguém que examine o arquivo.
+*/
+const ACCESS_CODE = "VITRINE2026";
+
+const STORAGE_KEY = "vitrine_empresas_admin";
+
+const loginArea = document.getElementById("loginArea");
+const adminPanel = document.getElementById("adminPanel");
+const companyList = document.getElementById("companyList");
+
+let empresas = carregarEmpresas();
+
+function carregarEmpresas(){
+    try{
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    }catch(error){
+        return [];
+    }
+}
+
+function salvarEmpresas(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(empresas));
+}
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const codigo = document.getElementById("accessCode").value;
+
+    if(codigo === ACCESS_CODE){
+        loginArea.classList.add("hidden");
+        adminPanel.classList.remove("hidden");
+        document.getElementById("loginError").textContent = "";
+        renderizarEmpresas();
+    }else{
+        document.getElementById("loginError").textContent =
+            "Código incorreto. Tente novamente.";
+    }
+});
+
+document.getElementById("companyForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const empresa = {
+        id: Date.now(),
+        nome: document.getElementById("nome").value.trim(),
+        categoria: document.getElementById("categoria").value,
+        cidade: document.getElementById("cidade").value.trim(),
+        descricao: document.getElementById("descricao").value.trim(),
+        imagem: document.getElementById("imagem").value.trim(),
+        whatsapp: document.getElementById("whatsapp").value.trim(),
+        instagram: document.getElementById("instagram").value.trim(),
+        site: document.getElementById("site").value.trim(),
+        aprovada: true
+    };
+
+    empresas.push(empresa);
+    salvarEmpresas();
+    renderizarEmpresas();
+    this.reset();
+
+    alert("Empresa adicionada à lista. Agora baixe o arquivo atualizado para publicar no site.");
+});
+
+function renderizarEmpresas(){
+    companyList.innerHTML = "";
+
+    if(empresas.length === 0){
+        companyList.innerHTML = "<p>Nenhuma empresa cadastrada ainda.</p>";
+        return;
+    }
+
+    empresas.forEach((empresa, index) => {
+        const item = document.createElement("div");
+        item.className = "company";
+
+        const info = document.createElement("div");
+        const name = document.createElement("strong");
+        name.textContent = empresa.nome;
+
+        const details = document.createElement("small");
+        details.textContent = empresa.categoria + " • " + (empresa.cidade || "Cidade não informada");
+
+        const status = document.createElement("div");
+        status.className = "status";
+        status.textContent = "APROVADA";
+
+        info.append(name, details, status);
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "danger";
+        removeButton.textContent = "Excluir";
+        removeButton.addEventListener("click", () => {
+            if(confirm("Deseja excluir esta empresa da lista?")){
+                empresas.splice(index, 1);
+                salvarEmpresas();
+                renderizarEmpresas();
+            }
+        });
+
+        item.append(info, removeButton);
+        companyList.appendChild(item);
+    });
+}
+
+document.getElementById("exportButton").addEventListener("click", function(){
+    const conteudo =
+        "window.empresasVitrine = " +
+        JSON.stringify(empresas, null, 4) +
+        ";";
+
+    const arquivo = new Blob([conteudo], {
+        type: "text/javascript;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(arquivo);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "empresas.js";
+    link.click();
+
+    URL.revokeObjectURL(url);
+});
+
+document.getElementById("logoutButton").addEventListener("click", function(){
+    adminPanel.classList.add("hidden");
+    loginArea.classList.remove("hidden");
+    document.getElementById("accessCode").value = "";
+});
+
+</script>
+
+</body>
+</html>

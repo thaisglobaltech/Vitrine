@@ -1,0 +1,995 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cadastrar Empresa | Vitrine</title>
+
+<style>
+:root {
+    --purple: #7029db;
+    --purple-light: #f1eaff;
+    --dark: #19152e;
+    --text: #777185;
+    --border: #e9e4f1;
+    --bg: #f8f7fb;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+.container {
+    width: min(1150px, 94%);
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--purple);
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo small {
+    display: block;
+    color: var(--text);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.back {
+    color: var(--purple);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* INTRODUÇÃO */
+
+.intro {
+    padding: 45px 0 30px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: var(--purple-light);
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.intro h1 {
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+/* LAYOUT */
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 25px;
+    align-items: start;
+    padding-bottom: 60px;
+}
+
+.form-card,
+.preview-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 5px 25px #24133b08;
+}
+
+.form-section {
+    margin-bottom: 32px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.number {
+    width: 35px;
+    height: 35px;
+    background: var(--purple-light);
+    color: var(--purple);
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-weight: 800;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+}
+
+.section-heading p {
+    color: var(--text);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+}
+
+/* CAMPOS */
+
+.field {
+    margin-bottom: 19px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.required {
+    color: #e04b72;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: var(--dark);
+    font-size: 14px;
+    transition: .2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px #7029db12;
+}
+
+.field textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #aaa5b4;
+}
+
+.field small {
+    color: var(--text);
+    display: block;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.row-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* UPLOAD */
+
+.upload-box {
+    border: 2px dashed #dcd1ee;
+    background: #faf8ff;
+    border-radius: 13px;
+    padding: 25px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+    position: relative;
+}
+
+.upload-box:hover {
+    border-color: var(--purple);
+    background: #f5efff;
+}
+
+.upload-box input {
+    display: none;
+}
+
+.upload-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.upload-box strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.upload-box span {
+    color: var(--text);
+    font-size: 11px;
+}
+
+.upload-preview {
+    display: none;
+    max-width: 130px;
+    max-height: 100px;
+    object-fit: contain;
+    margin: 12px auto 0;
+    border-radius: 8px;
+}
+
+/* PLANOS */
+
+.plans {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.plan {
+    position: relative;
+}
+
+.plan input {
+    position: absolute;
+    opacity: 0;
+}
+
+.plan label {
+    display: block;
+    border: 1px solid var(--border);
+    padding: 19px;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: .2s;
+    height: 100%;
+}
+
+.plan input:checked + label {
+    border: 2px solid var(--purple);
+    background: #faf7ff;
+}
+
+.plan label:hover {
+    border-color: var(--purple);
+}
+
+.plan-name {
+    display: block;
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.plan-price {
+    color: var(--purple);
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.plan-description {
+    color: var(--text);
+    font-size: 11px;
+    display: block;
+    margin-top: 9px;
+    line-height: 1.5;
+}
+
+/* BOTÃO */
+
+.submit-btn {
+    width: 100%;
+    padding: 17px;
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.submit-btn:hover {
+    background: #5418b5;
+    transform: translateY(-2px);
+}
+
+.privacy {
+    color: var(--text);
+    font-size: 11px;
+    text-align: center;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+/* PRÉVIA LATERAL */
+
+.preview-card {
+    position: sticky;
+    top: 25px;
+}
+
+.preview-title {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.preview-subtitle {
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.preview-company {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.preview-banner {
+    height: 145px;
+    background: linear-gradient(135deg, #eee5ff, #d9c4ff);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.preview-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.preview-banner span {
+    font-size: 38px;
+    color: var(--purple);
+}
+
+.preview-body {
+    padding: 17px;
+}
+
+.preview-logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    background: var(--purple-light);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    color: var(--purple);
+    margin-bottom: 13px;
+    overflow: hidden;
+}
+
+.preview-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.preview-body h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.preview-category {
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.preview-description {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.preview-link {
+    display: block;
+    background: var(--purple-light);
+    color: var(--purple);
+    padding: 12px;
+    text-align: center;
+    border-radius: 9px;
+    font-weight: 800;
+    font-size: 12px;
+    margin-top: 17px;
+}
+
+.info-box {
+    background: #f6f2ff;
+    padding: 17px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.info-box strong {
+    font-size: 13px;
+    color: var(--purple);
+}
+
+.info-box p {
+    font-size: 11px;
+    color: var(--text);
+    line-height: 1.6;
+    margin-top: 7px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #19152e;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+footer p {
+    font-size: 12px;
+    color: #bdb5ce;
+}
+
+/* RESPONSIVO */
+
+@media(max-width: 850px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-card {
+        position: static;
+    }
+}
+
+@media(max-width: 550px) {
+    .form-card, .preview-card {
+        padding: 20px;
+    }
+
+    .row-fields {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .plans {
+        grid-template-columns: 1fr;
+    }
+
+    .intro {
+        padding-top: 30px;
+    }
+
+    .intro h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+        <a href="index.html" class="logo">
+            VITRINE.
+            <small>Conectando empresas e clientes</small>
+        </a>
+
+        <a href="index.html" class="back">
+            ← Voltar para a Vitrine
+        </a>
+    </div>
+</header>
+
+<main>
+
+<div class="container">
+
+    <section class="intro">
+        <span class="tag">✦ CADASTRO COMERCIAL</span>
+
+        <h1>Coloque sua empresa em <span style="color:#7029db">evidência.</span></h1>
+
+        <p>
+            Apresente sua marca, seus produtos e serviços.
+            Preencha as informações abaixo para preparar
+            sua empresa para aparecer na Vitrine.
+        </p>
+    </section>
+
+    <div class="content">
+
+        <!-- FORMULÁRIO -->
+
+        <form class="form-card" id="companyForm">
+
+            <!-- ETAPA 1 -->
+
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <div class="number">01</div>
+                    <div>
+                        <h2>Informações da empresa</h2>
+                        <p>Conte-nos um pouco sobre seu negócio.</p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Nome da empresa <span class="required">*</span></label>
+                    <input type="text" id="companyName"
+                    placeholder="Ex: Studio Beauty" required>
+                </div>
+
+                <div class="row-fields">
+
+                    <div class="field">
+                        <label>Categoria <span class="required">*</span></label>
+
+                        <select id="category" required>
+                            <option value="">Selecione</option>
+                            <option>Moda</option>
+                            <option>Beleza</option>
+                            <option>Tecnologia</option>
+                            <option>Saúde</option>
+                            <option>Gastronomia</option>
+                            <option>Educação</option>
+                            <option>Marketing</option>
+                            <option>Serviços</option>
+                            <option>Construção</option>
+                            <option>Automotivo</option>
+                            <option>Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Cidade / Estado</label>
+                        <input type="text" id="location"
+                        placeholder="Ex: Rio de Janeiro - RJ">
+                    </div>
+
+                </div>
+
+                <div class="field">
+                    <label>Descrição comercial <span class="required">*</span></label>
+
+                    <textarea id="description"
+                    maxlength="500"
+                    placeholder="Descreva sua empresa, produtos, serviços e diferenciais..."
+                    required></textarea>
+
+                    <small>Máximo de 500 caracteres.</small>
+                </div>
+
+            </section>
+
+            <hr class="divider">
+
+            <!-- ETAPA 2 -->
+
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <div class="number">02</div>
+                    <div>
+                        <h2>Identidade visual</h2>
+                        <p>Adicione as imagens da sua empresa.</p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Logotipo da empresa</label>
+
+                    <label class="upload-box" for="logoUpload">
+                        <div class="upload-icon">✧</div>
+                        <strong>Enviar logotipo</strong>
+                        <span>PNG, JPG ou WEBP</span>
+                        <input type="file" id="logoUpload"
+                        accept="image/png,image/jpeg,image/webp">
+                        <img id="logoPreview" class="upload-preview">
+                    </label>
+                </div>
+
+                <div class="field">
+                    <label>Imagem de divulgação</label>
+
+                    <label class="upload-box" for="bannerUpload">
+                        <div class="upload-icon">▧</div>
+                        <strong>Enviar imagem da empresa</strong>
+                        <span>Imagem para o card da Vitrine</span>
+                        <input type="file" id="bannerUpload"
+                        accept="image/png,image/jpeg,image/webp">
+                        <img id="bannerPreview" class="upload-preview">
+                    </label>
+                </div>
+
+            </section>
+
+            <hr class="divider">
+
+            <!-- ETAPA 3 -->
+
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <div class="number">03</div>
+                    <div>
+                        <h2>Canais de contato</h2>
+                        <p>Facilite o contato entre clientes e sua empresa.</p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>WhatsApp comercial</label>
+                    <input type="tel" id="whatsapp"
+                    placeholder="(21) 99999-9999">
+                </div>
+
+                <div class="field">
+                    <label>Instagram</label>
+                    <input type="text" id="instagram"
+                    placeholder="@suaempresa">
+                </div>
+
+                <div class="field">
+                    <label>Site ou link comercial</label>
+                    <input type="url" id="website"
+                    placeholder="https://www.suaempresa.com.br">
+                </div>
+
+                <div class="field">
+                    <label>E-mail comercial <span class="required">*</span></label>
+                    <input type="email" id="email"
+                    placeholder="contato@suaempresa.com.br" required>
+                </div>
+
+            </section>
+
+            <hr class="divider">
+
+            <!-- ETAPA 4 -->
+
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <div class="number">04</div>
+                    <div>
+                        <h2>Escolha seu plano</h2>
+                        <p>Defina o período de divulgação da empresa.</p>
+                    </div>
+                </div>
+
+                <div class="plans">
+
+                    <div class="plan">
+                        <input type="radio" name="plan"
+                        id="plan5" value="5 dias" required>
+
+                        <label for="plan5">
+                            <span class="plan-name">Express</span>
+                            <span class="plan-price">R$ 49,90</span>
+                            <span class="plan-description">
+                                Divulgação por 5 dias na Vitrine.
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="plan">
+                        <input type="radio" name="plan"
+                        id="plan30" value="30 dias">
+
+                        <label for="plan30">
+                            <span class="plan-name">Mensal</span>
+                            <span class="plan-price">R$ 149,90</span>
+                            <span class="plan-description">
+                                Divulgação por 30 dias na Vitrine.
+                            </span>
+                        </label>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <hr class="divider">
+
+            <div class="field">
+                <label>
+                    <input type="checkbox" id="terms" required
+                    style="width:auto; margin-right:7px;">
+                    Confirmo que as informações fornecidas são verdadeiras.
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Continuar para pagamento →
+            </button>
+
+            <p class="privacy">
+                Ao continuar, você confirma que está autorizado
+                a divulgar as informações desta empresa.
+            </p>
+
+        </form>
+
+        <!-- PRÉVIA -->
+
+        <aside>
+
+            <div class="preview-card">
+
+                <h2 class="preview-title">Prévia da sua empresa</h2>
+
+                <p class="preview-subtitle">
+                    Veja como seu negócio poderá aparecer na Vitrine.
+                </p>
+
+                <div class="preview-company">
+
+                    <div class="preview-banner">
+                        <span id="bannerPlaceholder">▧</span>
+                        <img id="bannerDisplay">
+                    </div>
+
+                    <div class="preview-body">
+
+                        <div class="preview-logo">
+                            <span id="logoPlaceholder">✧</span>
+                            <img id="logoDisplay">
+                        </div>
+
+                        <h3 id="previewName">Nome da sua empresa</h3>
+
+                        <div class="preview-category" id="previewCategory">
+                            Categoria comercial
+                        </div>
+
+                        <p class="preview-description"
+                        id="previewDescription">
+                            A descrição da sua empresa aparecerá aqui.
+                        </p>
+
+                        <div class="preview-link">
+                            Conhecer empresa →
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="info-box">
+                    <strong>✦ Sua marca em evidência</strong>
+
+                    <p>
+                        Sua empresa será apresentada em um card
+                        comercial, junto das demais marcas da
+                        nossa plataforma.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <strong>✓ Divulgação organizada</strong>
+
+                    <p>
+                        Os dados da empresa serão utilizados
+                        para preparar sua apresentação comercial.
+                    </p>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+</main>
+
+<footer>
+    <p>© 2026 VITRINE. Todos os direitos reservados.</p>
+    <p>Conectando empresas e clientes.</p>
+    <p>PANDASISTEMASWEB.</p>
+</footer>
+
+<script>
+
+// ATUALIZAÇÃO DA PRÉVIA
+
+function updatePreview() {
+
+    document.getElementById("previewName").textContent =
+        document.getElementById("companyName").value ||
+        "Nome da sua empresa";
+
+    document.getElementById("previewCategory").textContent =
+        document.getElementById("category").value ||
+        "Categoria comercial";
+
+    document.getElementById("previewDescription").textContent =
+        document.getElementById("description").value ||
+        "A descrição da sua empresa aparecerá aqui.";
+
+}
+
+["companyName", "category", "description"].forEach(id => {
+    document.getElementById(id)
+    .addEventListener("input", updatePreview);
+});
+
+// PRÉVIA DAS IMAGENS
+
+function previewImage(inputId, previewId, displayId,
+                      placeholderId, containerId = null) {
+
+    const input = document.getElementById(inputId);
+
+    input.addEventListener("change", function() {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Selecione um arquivo de imagem válido.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 3 * 1024 * 1024) {
+            alert("A imagem deve ter no máximo 3 MB.");
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            document.getElementById(previewId).src = e.target.result;
+            document.getElementById(previewId).style.display = "block";
+
+            if (displayId) {
+                document.getElementById(displayId).src = e.target.result;
+                document.getElementById(displayId).style.display = "block";
+            }
+
+            if (placeholderId) {
+                document.getElementById(placeholderId).style.display = "none";
+            }
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+previewImage("logoUpload", "logoPreview",
+             "logoDisplay", "logoPlaceholder");
+
+previewImage("bannerUpload", "bannerPreview",
+             "bannerDisplay", "bannerPlaceholder");
+
+// ENVIO DEMONSTRATIVO
+
+const WHATSAPP = "5521991324590";
+// Substitua pelo seu número com DDI e DDD.
+
+document.getElementById("companyForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if (!this.reportValidity()) return;
+
+    const plano = document.querySelector(
+        'input[name="plan"]:checked'
+    );
+
+    if (!plano) {
+        alert("Selecione um plano.");
+        return;
+    }
+
+    const nome = document.getElementById("companyName").value;
+    const categoria = document.getElementById("category").value;
+    const cidade = document.getElementById("location").value;
+    const descricao = document.getElementById("description").value;
+    const email = document.getElementById("email").value;
+
+    const valor = plano.value === "5 dias"
+        ? "R$ 49,90"
+        : "R$ 149,90";
+
+    const mensagem =
+`Olá! Quero anunciar minha empresa na VITRINE.
+
+*DADOS DA EMPRESA*
+Empresa: ${nome}
+Categoria: ${categoria}
+Localização: ${cidade}
+Descrição: ${descricao}
+E-mail: ${email}
+
+*PLANO ESCOLHIDO*
+${plano.value}
+Valor: ${valor}
+
+Gostaria de receber a chave Pix para realizar o pagamento e iniciar minha divulgação.`;
+
+    const url =
+        "https://wa.me/" + WHATSAPP +
+        "?text=" + encodeURIComponent(mensagem);
+
+    window.open(url, "_blank");
+
+});
+
+
+</script>
+
+</body>
+</html>
